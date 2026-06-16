@@ -80,9 +80,12 @@ puts "Creating registrations..."
 Registration.create!(user: seba, event: event_cs2, status: :confirmed)
 Registration.create!(user: fer, event: event_cs2, status: :waitlist)
 
-# Forzar inscripción simulando el pasado
+# Forzar inscripción simulando el pasado para Gonzalo y Sebastian
 gym_reg = Registration.new(user: gonzalo, event: event_gym, status: :confirmed)
 gym_reg.save(validate: false)
+
+gym_reg_seba = Registration.new(user: seba, event: event_gym, status: :confirmed)
+gym_reg_seba.save(validate: false)
 
 puts "Creating reviews..."
 Review.create!(user: gonzalo, event: event_gym, rating: 5, comment: 'Excellent training, the strength routine was very well structured.')

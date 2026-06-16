@@ -1,10 +1,9 @@
 class EventsController < ApplicationController
   before_action :authenticate_user!, except: [:index, :show]
-  before_action :set_event, only: %i[ show edit update destroy ]
-
+  load_and_authorize_resource
 
   def index
-    @events = Event.includes(:category, :venue, :organizer).all
+    @events = Event.includes(:category, :venue, :organizer).where.not(status: :draft)
   end
 
   def show
@@ -48,9 +47,7 @@ class EventsController < ApplicationController
 
   private
 
-  def set_event
-    @event = Event.find(params[:id])
-  end
+
 
   def event_params
     # Aquí :description funciona mágicamente con ActionText
